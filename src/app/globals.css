@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-ui), var(--font-bengali-sans), var(--font-hind), system-ui, sans-serif;
+  --font-serif: var(--font-editorial), var(--font-bengali-serif), Georgia, serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --font-editorial: "Newsreader";
+  --font-bengali-serif: "Noto Serif Bengali";
+  --font-hind: "Hind Siliguri";
+  --s-bg: #f7f9fc;
+  --s-bg-alt: #edf2f8;
+  --s-surface: #ffffff;
+  --s-surface-soft: #eef4fa;
+  --s-border: #dce4ee;
+  --s-border-strong: #c2d0e0;
+  --s-ink: #0f1d32;
+  --s-ink-secondary: #3a4d68;
+  --s-ink-muted: #60738e;
+  --s-primary: #143661;
+  --s-primary-hover: #0d2647;
+  --s-primary-soft: #e5effb;
+  --s-accent: #1a8a9d;
+  --s-accent-soft: #e6f6f9;
+  --shadow-navy-sm: 0 6px 20px -10px rgba(20, 54, 97, 0.12);
+  --shadow-navy-md: 0 18px 42px -18px rgba(20, 54, 97, 0.16);
+  --shadow-navy-lg: 0 28px 60px -22px rgba(15, 29, 50, 0.22);
+}
+
+body {
+  font-family: var(--font-ui), var(--font-bengali-sans), var(--font-hind), system-ui, sans-serif;
+  background-color: var(--s-bg);
+  color: var(--s-ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Script-aware Bangla editorial typography (matched to ashik-mama.vercel.app) */
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.lang-bn {
+  font-family: var(--font-bengali-sans), var(--font-hind), "Nirmala UI", sans-serif;
+  line-height: 1.68;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.lang-bn * {
+  letter-spacing: 0 !important;
+}
+
+.lang-bn .italic {
+  font-style: normal;
+}
+
+.lang-bn .font-editorial {
+  font-family: var(--font-bengali-serif), var(--font-bengali-sans), var(--font-hind), serif;
+  line-height: 1.3;
+}
+
+.lang-bn h1.font-editorial {
+  line-height: 1.26;
+}
+
+.lang-bn .font-mono:not(.formula-mono) {
+  font-family: var(--font-bengali-sans), var(--font-hind), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.formula-mono {
+  font-family: var(--font-mono-code), ui-monospace, monospace !important;
+  letter-spacing: 0.02em !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-header {
+  background: rgba(247, 249, 252, 0.88);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+.editorial-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--shadow-navy-sm);
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.editorial-card-hover:hover {
+  border-color: var(--s-border-strong);
+  box-shadow: var(--shadow-navy-md);
+}
+
+.editorial-frame {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  box-shadow: var(--shadow-navy-lg);
+}
+
+.hero-wash {
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 10%, rgba(229, 239, 251, 0.85), transparent 68%),
+    radial-gradient(ellipse 55% 55% at 88% 25%, rgba(230, 246, 249, 0.72), transparent 65%),
+    var(--s-bg);
+}
+
+.tv-grid-bg {
+  background-image:
+    linear-gradient(rgba(194, 208, 224, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(194, 208, 224, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes tv-call-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(26, 138, 157, 0.75), 0 0 70px rgba(26, 138, 157, 0.45);
+    transform: scale(1.012);
+  }
+  50% {
+    box-shadow: 0 0 0 22px rgba(26, 138, 157, 0), 0 0 90px rgba(26, 138, 157, 0.7);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(26, 138, 157, 0), 0 0 36px rgba(26, 138, 157, 0.2);
+    transform: scale(1);
+  }
+}
+
+.animate-tv-flash {
+  animation: tv-call-flash 1.15s ease-out 3;
+}
+
+/* 58mm / 80mm Thermal Slip Print Isolation */
+@media print {
+  @page {
+    margin: 2mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #thermal-slip-print-root,
+  #thermal-slip-print-root * {
+    visibility: visible !important;
+  }
+
+  #thermal-slip-print-root {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
